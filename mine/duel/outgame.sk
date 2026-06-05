@@ -1,0 +1,5 @@
+on disconnect:
+    if player is in {queue::*}:
+        remove player from {queue::*}
+        if the size of {queue::*} is 1:
+

@@ -1,0 +1,34 @@
+command /duel:
+    permission: player.duel
+    trigger:
+        set {_p} to player
+        if {_p} is in {queue::*}:
+            send "&cYou have already in the queue!" to {_p}
+            stop
+        add {_p} to {queue::*}
+        if size of {queue::*} is greater than 1:
+            add 1 to {nextID} 
+            set {_id} to {nextID}
+
+            set {_p1} to {queue::1}
+            set {_p2} to {queue::2}
+
+            delete {queue::*}
+
+            send "&aMatchmaking successful!" to {_p1}
+            send "&aMatchmaking successful!" to {_p2}
+
+            wait 2 ticks
+
+            add 1 to {nextID} 
+            set {_id} to {nextID} #lấy id
+
+            set {match::%{_id}%::p1} to {_p1}
+            set {match::%{_id}%::p2} to {_p2}
+
+            startMatch({_id},{_p1},{_p2})
+
+
+        else:
+            send "&aLooking for a worthy opponent…" to {_p}
+

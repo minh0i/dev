@@ -1,0 +1,3 @@
+variables:
+        {queue::*} = 0
+        {nextID} = 0
